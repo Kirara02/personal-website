@@ -60,7 +60,10 @@ const getCategoryInfo = (category: string) => {
 ---
 
 <section id="skills" class="section container">
-  <h2 class="section-title reveal">Technical Skills</h2>
+  <header class="section-head reveal">
+    <p class="eyebrow">04 / Stack</p>
+    <h2 class="section-title">Technical Skills</h2>
+  </header>
   <div class="skills-grid">
     {categories.map(category => {
       const categorySkills = skills.filter(s => s.category === category);
@@ -68,7 +71,7 @@ const getCategoryInfo = (category: string) => {
       const info = getCategoryInfo(category);
 
       return (
-        <div class={`skill-category glass-card reveal ${!hasLevels ? 'tools-category' : ''}`}>
+        <div class={`skill-category card spotlight reveal ${!hasLevels ? 'tools-category' : ''}`}>
           <div class="category-header">
             <div class="icon-container" set:html={info.icon} />
             <h3>{info.title}</h3>
@@ -87,7 +90,6 @@ const getCategoryInfo = (category: string) => {
                 </div>
               ) : (
                 <span class="tool-tag">
-                  <span class="tag-dot"></span>
                   {skill.name}
                 </span>
               )
@@ -99,49 +101,21 @@ const getCategoryInfo = (category: string) => {
   </div>
 </section>
 
+<script>
+  document.querySelectorAll<HTMLElement>('.skill-category').forEach(card => {
+    card.addEventListener('mousemove', (e) => {
+      const rect = card.getBoundingClientRect();
+      card.style.setProperty('--mouse-x', `${e.clientX - rect.left}px`);
+      card.style.setProperty('--mouse-y', `${e.clientY - rect.top}px`);
+    });
+  });
+</script>
+
 <style>
   .skills-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-    gap: 28px;
-  }
-
-  .skill-category {
-    height: 100%;
-    display: flex;
-    flex-direction: column;
-    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-    position: relative;
-    overflow: hidden;
-  }
-
-  .skill-category::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background: linear-gradient(135deg, rgba(124, 58, 237, 0.05), rgba(79, 70, 229, 0.05));
-    opacity: 0;
-    transition: opacity 0.4s ease;
-    z-index: 0;
-    pointer-events: none;
-  }
-
-  .skill-category:hover {
-    transform: translateY(-5px);
-    border-color: rgba(124, 58, 237, 0.3);
-    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.3), 0 0 20px rgba(124, 58, 237, 0.1);
-  }
-
-  .skill-category:hover::before {
-    opacity: 1;
-  }
-
-  .category-header, .skills-list, .tools-grid {
-    position: relative;
-    z-index: 1;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
   }
 
   .tools-category {
@@ -151,98 +125,30 @@ const getCategoryInfo = (category: string) => {
   .category-header {
     display: flex;
     align-items: center;
-    gap: 14px;
-    margin-bottom: 24px;
-    border-bottom: 1px solid var(--glass-border);
-    padding-bottom: 16px;
+    gap: 12px;
+    margin-bottom: 22px;
   }
 
   .icon-container {
     display: flex;
+    flex-shrink: 0;
     align-items: center;
     justify-content: center;
-    width: 42px;
-    height: 42px;
-    border-radius: 10px;
-    background: rgba(124, 58, 237, 0.08);
-    border: 1px solid rgba(124, 58, 237, 0.2);
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    background: var(--accent-soft);
     color: var(--accent-primary);
-    transition: all 0.3s ease;
-    flex-shrink: 0;
-  }
-
-  .skill-category:hover .icon-container {
-    background: var(--accent-primary);
-    color: white;
-    border-color: var(--accent-primary);
-    box-shadow: 0 0 15px rgba(124, 58, 237, 0.4);
-  }
-
-  .icon-container :global(svg) {
-    width: 20px !important;
-    height: 20px !important;
-    display: block;
-    stroke-width: 2px;
   }
 
   .category-header h3 {
-    font-size: 1.2rem;
-    font-weight: 700;
-    color: var(--text-primary);
-    margin: 0;
+    font-size: 1.15rem;
   }
 
   .skills-list {
     display: flex;
     flex-direction: column;
-    gap: 18px;
-  }
-
-  .tools-grid {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-  }
-
-  .tool-tag {
-    display: inline-flex;
-    align-items: center;
-    padding: 8px 16px;
-    background: rgba(255, 255, 255, 0.02);
-    border: 1px solid var(--glass-border);
-    border-radius: 8px;
-    font-size: 0.9rem;
-    font-weight: 500;
-    color: var(--text-secondary);
-    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-  }
-
-  .tag-dot {
-    width: 6px;
-    height: 6px;
-    border-radius: 50%;
-    background: var(--accent-gradient);
-    margin-right: 8px;
-    display: inline-block;
-    opacity: 0.7;
-    transition: transform 0.3s ease, background 0.3s ease;
-  }
-
-  .tool-tag:hover {
-    background: rgba(124, 58, 237, 0.1);
-    color: var(--text-primary);
-    border-color: rgba(124, 58, 237, 0.4);
-    transform: translateY(-2px);
-    box-shadow: 0 4px 12px rgba(124, 58, 237, 0.15);
-  }
-
-  .tool-tag:hover .tag-dot {
-    transform: scale(1.3);
-    background: #fff;
-  }
-
-  .skill-item {
-    width: 100%;
+    gap: 16px;
   }
 
   .skill-info {
@@ -254,43 +160,71 @@ const getCategoryInfo = (category: string) => {
   }
 
   .level {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
     color: var(--text-muted);
-    font-size: 0.85rem;
-    font-weight: 600;
   }
 
   .progress-bar {
-    height: 6px;
-    background: rgba(255, 255, 255, 0.03);
-    border: 1px solid rgba(255, 255, 255, 0.05);
-    border-radius: 10px;
+    height: 4px;
     overflow: hidden;
-    position: relative;
+    border-radius: 4px;
+    background: var(--border-color);
   }
 
   .progress {
     height: 100%;
+    border-radius: 4px;
     background: var(--accent-gradient);
-    border-radius: 10px;
     transform-origin: left;
     transform: scaleX(0);
-    transition: transform 1.5s cubic-bezier(0.16, 1, 0.3, 1);
-    box-shadow: 0 0 8px rgba(124, 58, 237, 0.5);
+    transition: transform 1.3s var(--ease-out) 0.15s;
   }
 
   .reveal.active .progress {
     transform: scaleX(1);
   }
 
-  @media (max-width: 992px) {
-    .tools-category {
-      grid-column: span 1;
+  .tools-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .tool-tag {
+    padding: 7px 14px;
+    border: 1px solid var(--border-color);
+    border-radius: 999px;
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+    transition: border-color 0.2s ease, color 0.2s ease;
+  }
+
+  .tool-tag:hover {
+    border-color: var(--accent-primary);
+    color: var(--accent-primary);
+  }
+
+  @media (max-width: 960px) {
+    .skills-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    /* Seven level cards leave one cell free; let the last one fill the row */
+    .skill-category:nth-last-child(2) {
+      grid-column: span 2;
     }
   }
 
   @media (max-width: 640px) {
     .skills-grid {
       grid-template-columns: 1fr;
+    }
+
+    .tools-category,
+    .skill-category:nth-last-child(2) {
+      grid-column: auto;
     }
   }
 </style>

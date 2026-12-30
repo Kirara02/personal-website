@@ -79,6 +79,7 @@
   "projects": [
     {
       "id": 1,
+      "category": "organization",
       "title": "CareGuard",
       "description": "UniguardCare is the companion app for the Uniguard Safety Watch, a 4G wearable that reports heart rate, blood oxygen, steps, and real-time GPS location, and detects falls. Family members, caregivers, doctors, and care staff use it to monitor watch status, view health trends, receive time-sensitive SOS and fall alerts, and manage watch settings over Bluetooth.",
       "image": "/assets/images/projects/careguard.png",
@@ -95,6 +96,7 @@
     },
     {
       "id": 2,
+      "category": "organization",
       "title": "UniGuardZ",
       "description": "UniGuardZ is the next generation staff presence, guard tour management and location verification platform developed from over 20 years of experience in the Australian security and hygiene industry. Designed to be incredibly simple and flexible enough to capture the exact data you need, delivered straight to your inbox! UniGuard has successfully fought public litigation claims, secured payment for services rendered and streamlined your workforce operations by helping to ensure data transparency across your workforce.",
       "image": "/assets/images/projects/uniguardz.png",
@@ -114,6 +116,7 @@
     },
     {
       "id": 3,
+      "category": "organization",
       "title": "NetGuard",
       "description": "NetGuard is a comprehensive server monitoring application built with Kotlin Multiplatform, designed to help employees stay informed about server status and ensure timely maintenance. The app provides real-time server monitoring, incident reporting, and comprehensive analytics to keep your infrastructure running smoothly.",
       "image": "/assets/images/projects/netguard.png",
@@ -139,6 +142,7 @@
     },
     {
       "id": 4,
+      "category": "organization",
       "title": "NoiseHub",
       "description": "Noise Hub is a professional-grade noise monitoring application that gives you real-time visibility into ambient sound levels across multiple sensor locations — right from your mobile device.\n\nWhether you're managing an industrial facility, monitoring workplace safety, or overseeing environmental noise compliance, Noise Hub connects seamlessly to your hardware sensors and delivers live data where you need it.",
       "image": "/assets/images/projects/noise_hub.png",
@@ -155,6 +159,7 @@
     },
     {
       "id": 5,
+      "category": "organization",
       "title": "EmpTrack",
       "description": "EmpTrack gives your team a clear, real-time view of where people and assets are across your site. Using BLE beacons, tags, and gateways, it displays the latest position of every tracked employee and asset on an interactive floorplan, with zone duration tracking, master data management, and Excel report exports.",
       "image": "/assets/images/projects/emptrack.png",
@@ -166,6 +171,7 @@
     },
     {
       "id": 6,
+      "category": "organization",
       "title": "ThermoGuard",
       "description": "An enterprise-grade mobile application developed with Flutter, designed to interface with the Temperature Monitoring Server. This application provides real-time environmental monitoring, sophisticated asset management hierarchy, and robust administrative controls.",
       "image": "/assets/images/projects/thermoguard.png",
@@ -183,42 +189,7 @@
     },
     {
       "id": 7,
-      "title": "MPASS",
-      "description": "MPASS is a premium Android application designed for cruise ship passenger management, focusing on safety, boarding efficiency, and emergency evacuation tracking using UHF RFID technology.",
-      "image": "/assets/images/projects/mpass.png",
-      "technologies": [
-        "Android",
-        "Kotlin",
-        "Jetpack Compose",
-        "RFID SDK",
-        "REST API"
-      ],
-      "link": {
-        "repository": "https://github.com/Uniguard-Indonesia/cruise-passenger-app"
-      }
-    },
-    {
-      "id": 8,
-      "title": "ToolTrack RFID",
-      "description": "ToolTrack is a high-performance Android application designed for industrial inventory management and tool tracking using RFID (UHF) technology. The application leverages specialized SDKs provided by handheld device manufacturers to enable seamless RFID tag reading and management. It provides an intuitive interface for tracking and managing various items, batches, and transactions through integrated RFID scanning capabilities.",
-      "image": "/assets/images/projects/tooltrack.png",
-      "technologies": ["Kotlin", "REST API", "RFID SDK", "Room DB"],
-      "link": {
-        "playStore": "https://play.google.com/store/apps/details?id=com.uniguard.tooltrack"
-      }
-    },
-    {
-      "id": 9,
-      "title": "Assets Track RFID",
-      "description": "The Assets Track RFID app is designed specifically for handheld devices equipped with RFID capabilities. The application leverages specialized SDKs provided by handheld device manufacturers to enable seamless RFID tag reading and management. It provides an intuitive interface for tracking and managing various items, batches, and transactions through integrated RFID scanning capabilities.",
-      "image": "/assets/images/projects/halmann_rfid.png",
-      "technologies": ["Kotlin", "REST API", "RFID SDK"],
-      "link": {
-        "playStore": "https://play.google.com/store/apps/details?id=com.uniguard.assets_track"
-      }
-    },
-    {
-      "id": 10,
+      "category": "organization",
       "title": "Man-down App",
       "description": "UniGuard Man-Down is a smart workplace safety monitoring application designed to protect field officers, security personnel, and lone workers in real-time. Using advanced device motion-sensing technology, UniGuard Man-Down automatically triggers distress signals even when the worker is incapacitated and unable to call for help manually.",
       "image": "/assets/images/projects/mandown.png",
@@ -238,7 +209,47 @@
       }
     },
     {
+      "id": 8,
+      "category": "organization",
+      "title": "MPASS",
+      "description": "MPASS is a premium Android application designed for cruise ship passenger management, focusing on safety, boarding efficiency, and emergency evacuation tracking using UHF RFID technology.",
+      "image": "/assets/images/projects/mpass.png",
+      "technologies": [
+        "Android",
+        "Kotlin",
+        "Jetpack Compose",
+        "RFID SDK",
+        "REST API"
+      ],
+      "link": {
+        "repository": "https://github.com/Uniguard-Indonesia/cruise-passenger-app"
+      }
+    },
+    {
+      "id": 9,
+      "category": "organization",
+      "title": "ToolTrack RFID",
+      "description": "ToolTrack is a high-performance Android application designed for industrial inventory management and tool tracking using RFID (UHF) technology. The application leverages specialized SDKs provided by handheld device manufacturers to enable seamless RFID tag reading and management. It provides an intuitive interface for tracking and managing various items, batches, and transactions through integrated RFID scanning capabilities.",
+      "image": "/assets/images/projects/tooltrack.png",
+      "technologies": ["Kotlin", "REST API", "RFID SDK", "Room DB"],
+      "link": {
+        "playStore": "https://play.google.com/store/apps/details?id=com.uniguard.tooltrack"
+      }
+    },
+    {
+      "id": 10,
+      "category": "organization",
+      "title": "Assets Track RFID",
+      "description": "The Assets Track RFID app is designed specifically for handheld devices equipped with RFID capabilities. The application leverages specialized SDKs provided by handheld device manufacturers to enable seamless RFID tag reading and management. It provides an intuitive interface for tracking and managing various items, batches, and transactions through integrated RFID scanning capabilities.",
+      "image": "/assets/images/projects/halmann_rfid.png",
+      "technologies": ["Kotlin", "REST API", "RFID SDK"],
+      "link": {
+        "playStore": "https://play.google.com/store/apps/details?id=com.uniguard.assets_track"
+      }
+    },
+    {
       "id": 11,
+      "category": "organization",
       "title": "PTT Uniguard",
       "description": "Introducing UNIGUARD PTT, a modern communication solution designed to simplify and accelerate your team's communication. In this digital era, we understand that speed, efficiency, and security are key to maintaining smooth business or organization operations. Uniguard PTT is here as an answer to these needs by offering a reliable and easy-to-use Push-to-Talk (PTT) platform.",
       "image": "/assets/images/projects/ptt_uniguard.png",
@@ -255,6 +266,7 @@
     },
     {
       "id": 12,
+      "category": "organization",
       "title": "GPS Uniguard",
       "description": "GPS Uniguard is a mobile application for managing GPS tracking devices. It requires a Traccar server instance to work.",
       "image": "/assets/images/projects/gps_uniguard.png",
@@ -266,6 +278,7 @@
     },
     {
       "id": 13,
+      "category": "organization",
       "title": "BLE Uniguard",
       "description": "BLE Uniguard is a mobile application for managing BLE tracking devices. It requires a Traccar server instance to work.",
       "image": "/assets/images/projects/ble_uniguard.png",
@@ -276,6 +289,7 @@
     },
     {
       "id": 14,
+      "category": "organization",
       "title": "Bebunge",
       "description": "Bebunge is a One-Stop Portal Service owned by the Bekasi Regency Communication, Informatics, Cryptography and Statistics Service. With Bebunge, the public will get information about government programs and other information. The Bebunge application functions as an application for complaints and aspirations from the public which will then be forwarded to the relevant section for follow-up.",
       "image": "/assets/images/projects/bebunge.png",
@@ -286,6 +300,7 @@
     },
     {
       "id": 15,
+      "category": "organization",
       "title": "QueueCare",
       "description": "QueueCare is the patient app for clinics that use the QueueCare queue system. Check in with a digital Patient ID and QR code, watch your queue number and estimated waiting time in real time, receive push notifications when it is almost your turn, and review upcoming and past appointments.",
       "image": "/assets/images/projects/queuecare.png",
@@ -299,6 +314,18 @@
         "playStore": "https://play.google.com/store/apps/details?id=com.uniguard.queuecare_patient_app",
         "appStore": "https://apps.apple.com/app/queuecare/id6838991568",
         "website": "https://queuecare-507204.web.app/"
+      }
+    },
+    {
+      "id": 16,
+      "category": "personal",
+      "title": "Solaris Record",
+      "description": "Open-source, cross-platform convene (gacha) tracker for Wuthering Waves. Track pity, 5★/4★ history, 50/50 results and statistics across multiple accounts. Local-first, Material 3 or the iOS-style Mornye look, built with Flutter.\n\nUnofficial fan project, not affiliated with or endorsed by Kuro Games.",
+      "image": "/assets/images/projects/solaris_record.jpg",
+      "technologies": ["Flutter", "Dart", "SQLite", "Material 3"],
+      "link": {
+        "website": "https://solaris-record.kirara-dev.my.id",
+        "repository": "https://github.com/Kirara02/solaris-record"
       }
     }
   ],

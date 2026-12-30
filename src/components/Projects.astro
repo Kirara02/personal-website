@@ -6,6 +6,7 @@ import GlobeIcon from './icons/Globe.astro';
 
 interface Project {
   id: number;
+  category: string;
   title: string;
   description: string;
   image: string;
@@ -23,78 +24,95 @@ interface Props {
 }
 
 const { projects } = Astro.props;
+
+const groups = [
+  { category: 'personal', title: 'Personal Projects' },
+  { category: 'organization', title: 'Organization Projects' },
+].map(group => ({ ...group, items: projects.filter(p => p.category === group.category) }));
 ---
 
 <section id="projects" class="section container">
-  <h2 class="section-title reveal">Featured Projects</h2>
+  <header class="section-head reveal">
+    <p class="eyebrow">05 / Work</p>
+    <h2 class="section-title">Featured Projects</h2>
+  </header>
   
   <div class="filter-wrapper reveal">
-    <button class="filter-btn active" data-filter="all">All</button>
-    <button class="filter-btn" data-filter="Flutter">Flutter</button>
-    <button class="filter-btn" data-filter="Kotlin">Kotlin</button>
-    <button class="filter-btn" data-filter="Go">Backend</button>
+    <button type="button" class="filter-btn active" data-filter="all" aria-pressed="true">All</button>
+    <button type="button" class="filter-btn" data-filter="Flutter" aria-pressed="false">Flutter</button>
+    <button type="button" class="filter-btn" data-filter="Kotlin" aria-pressed="false">Kotlin</button>
+    <button type="button" class="filter-btn" data-filter="Go,Go-Fiber,Go-Echo" aria-pressed="false">Backend</button>
   </div>
 
-  <div class="projects-grid">
-    {projects.map(project => (
-      <div class="project-card glass-card reveal" data-tech={JSON.stringify(project.technologies)}>
-        <div
-          class={project.image ? "project-image lightbox-trigger" : "project-image project-image-placeholder"}
-          data-image={project.image ? (project.image.startsWith('/') ? `${import.meta.env.BASE_URL.replace(/\/$/, '')}${project.image}` : project.image) : undefined}
-          data-title={project.title}
-        >
-          {project.image ? (
-            <img src={project.image.startsWith('/') ? `${import.meta.env.BASE_URL.replace(/\/$/, '')}${project.image}` : project.image} alt={project.title} loading="lazy" />
-          ) : (
-            <div class="placeholder-content">
-              <span class="placeholder-label">{project.title}</span>
+  {groups.map(group => (
+    <div class="project-group">
+      <h3 class="group-title reveal">{group.title}</h3>
+        <div class="projects-grid">
+          {group.items.map(project => (
+            <div class="project-card spotlight reveal" data-tech={JSON.stringify(project.technologies)}>
+              <div
+                class={project.image ? "project-image lightbox-trigger" : "project-image project-image-placeholder"}
+                data-image={project.image ? (project.image.startsWith('/') ? `${import.meta.env.BASE_URL.replace(/\/$/, '')}${project.image}` : project.image) : undefined}
+                data-title={project.title}
+                role={project.image ? "button" : undefined}
+                tabindex={project.image ? 0 : undefined}
+                aria-label={project.image ? `Preview ${project.title}` : undefined}
+              >
+                {project.image ? (
+                  <>
+                    <img class="backdrop" src={project.image.startsWith('/') ? `${import.meta.env.BASE_URL.replace(/\/$/, '')}${project.image}` : project.image} alt="" aria-hidden="true" loading="lazy" />
+                    <img class="shot" src={project.image.startsWith('/') ? `${import.meta.env.BASE_URL.replace(/\/$/, '')}${project.image}` : project.image} alt={project.title} loading="lazy" />
+                  </>
+                ) : (
+                  <div class="placeholder-content">
+                    <span class="placeholder-label">{project.title}</span>
+                  </div>
+                )}
+              </div>
+              <div class="project-info">
+                <h4>{project.title}</h4>
+                <p>{project.description}</p>
+                <div class="tech-tags">
+                  {project.technologies.map((tech, index) => (
+                    <span class={index >= 5 ? "tech-tag tech-hidden" : "tech-tag"}>{tech}</span>
+                  ))}
+                  {project.technologies.length > 5 && (
+                    <button type="button" class="tech-tag more-tag" data-original-text={`+${project.technologies.length - 5} more`}>
+                      +{project.technologies.length - 5} more
+                    </button>
+                  )}
+                </div>
+                <div class="project-links">
+                  {project.link.playStore && (
+                    <a href={project.link.playStore} target="_blank" rel="noopener noreferrer" class="link-icon branded" title="Google Play Store" aria-label={`${project.title}: Google Play Store`}>
+                      <PlayStoreIcon />
+                    </a>
+                  )}
+                  {project.link.appStore && (
+                    <a href={project.link.appStore} target="_blank" rel="noopener noreferrer" class="link-icon branded" title="Apple App Store" aria-label={`${project.title}: Apple App Store`}>
+                      <AppStoreIcon />
+                    </a>
+                  )}
+                  {project.link.website && (
+                    <a href={project.link.website} target="_blank" rel="noopener noreferrer" class="link-icon" title="Visit Website" aria-label={`${project.title}: Visit Website`}>
+                      <GlobeIcon />
+                    </a>
+                  )}
+                  {project.link.repository && (
+                    <a href={project.link.repository} target="_blank" rel="noopener noreferrer" class="link-icon" title="View Source on GitHub" aria-label={`${project.title}: View Source on GitHub`}>
+                      <GitHubIcon />
+                    </a>
+                  )}
+                </div>
+              </div>
             </div>
-          )}
-          <div class="project-overlay">
-            <div class="tech-tags">
-              {project.technologies.map((tech, index) => (
-                <span class={index >= 5 ? "tech-tag tech-hidden" : "tech-tag"}>{tech}</span>
-              ))}
-              {project.technologies.length > 5 && (
-                <span class="tech-tag more-tag" data-original-text={`+${project.technologies.length - 5} more`}>
-                  +{project.technologies.length - 5} more
-                </span>
-              )}
-            </div>
-          </div>
+          ))}
         </div>
-        <div class="project-info">
-          <h3>{project.title}</h3>
-          <p>{project.description}</p>
-          <div class="project-links">
-            {project.link.playStore && (
-              <a href={project.link.playStore} target="_blank" rel="noopener noreferrer" class="link-icon branded" title="Google Play Store">
-                <PlayStoreIcon />
-              </a>
-            )}
-            {project.link.appStore && (
-              <a href={project.link.appStore} target="_blank" rel="noopener noreferrer" class="link-icon branded" title="Apple App Store">
-                <AppStoreIcon />
-              </a>
-            )}
-            {project.link.website && (
-              <a href={project.link.website} target="_blank" rel="noopener noreferrer" class="link-icon" title="Visit Website">
-                <GlobeIcon />
-              </a>
-            )}
-            {project.link.repository && (
-              <a href={project.link.repository} target="_blank" rel="noopener noreferrer" class="link-icon" title="View Source on GitHub">
-                <GitHubIcon />
-              </a>
-            )}
-          </div>
-        </div>
-      </div>
-    ))}
-  </div>
+    </div>
+  ))}
 
   <!-- Lightbox Overlay -->
-  <div id="lightbox" class="lightbox">
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-labelledby="lightbox-title">
     <div class="lightbox-overlay"></div>
     <div class="lightbox-content">
       <img id="lightbox-img" src="" alt="Project Preview" />
@@ -112,6 +130,7 @@ const { projects } = Astro.props;
 
   // Interactive 3D Tilt and Mouse-follow Glow Effects (Only on Desktop/Hover devices)
   const supportsHover = window.matchMedia('(hover: hover)').matches;
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (supportsHover) {
     projectCards.forEach(card => {
       const cardEl = card as HTMLElement;
@@ -124,17 +143,19 @@ const { projects } = Astro.props;
         cardEl.style.setProperty('--mouse-x', `${x}px`);
         cardEl.style.setProperty('--mouse-y', `${y}px`);
 
+        if (reducedMotion) return;
+
         // 3D Parallax Tilt Calculation
         const centerX = rect.width / 2;
         const centerY = rect.height / 2;
-        const rotateX = ((y - centerY) / centerY) * -10; // max 10 degrees tilt
-        const rotateY = ((x - centerX) / centerX) * 10;
+        const rotateX = ((y - centerY) / centerY) * -3; // max 3 degrees tilt
+        const rotateY = ((x - centerX) / centerX) * 3;
 
-        cardEl.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-8px)`;
+        cardEl.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-4px)`;
       });
 
       cardEl.addEventListener('mouseleave', () => {
-        cardEl.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg) translateY(0)';
+        cardEl.style.transform = '';
         cardEl.style.setProperty('--mouse-x', '50%');
         cardEl.style.setProperty('--mouse-y', '50%');
       });
@@ -167,49 +188,85 @@ const { projects } = Astro.props;
   const closeBtn = document.querySelector('.close-lightbox');
   const overlay = document.querySelector('.lightbox-overlay');
 
+  let lastTrigger: HTMLElement | null = null;
+
   triggers.forEach(trigger => {
-    trigger.addEventListener('click', () => {
+    const open = () => {
       const img = trigger.getAttribute('data-image');
       const title = trigger.getAttribute('data-title');
       if (img && lightboxImg && lightboxTitle) {
+        lastTrigger = trigger as HTMLElement;
         lightboxImg.src = img;
+        lightboxImg.alt = title ?? 'Project Preview';
         lightboxTitle.textContent = title;
         lightbox?.classList.add('active');
         document.body.style.overflow = 'hidden';
+        (closeBtn as HTMLElement | null)?.focus({ preventScroll: true });
+      }
+    };
+
+    trigger.addEventListener('click', open);
+    trigger.addEventListener('keydown', (e) => {
+      const { key } = e as KeyboardEvent;
+      if (key === 'Enter' || key === ' ') {
+        e.preventDefault();
+        open();
       }
     });
   });
 
   const closeLightbox = () => {
-    lightbox?.classList.remove('active');
+    if (!lightbox?.classList.contains('active')) return;
+    lightbox.classList.remove('active');
     document.body.style.overflow = '';
+    lastTrigger?.focus({ preventScroll: true });
   };
 
   closeBtn?.addEventListener('click', closeLightbox);
   overlay?.addEventListener('click', closeLightbox);
-  
-  // Close on Escape key
+
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') closeLightbox();
+    // The close button is the only control in the dialog, so keep focus on it
+    if (e.key === 'Tab' && lightbox?.classList.contains('active')) {
+      e.preventDefault();
+      (closeBtn as HTMLElement | null)?.focus();
+    }
   });
+
+  const filterTimers = new Map<Element, number>();
+
+  const matches = (card: Element, filter: string) => {
+    const techs: string[] = JSON.parse(card.getAttribute('data-tech') || '[]');
+    // Whole technology names only, so that "Go" does not match "Google Maps"
+    const names = filter.split(',');
+    return filter === 'all' || techs.some(t => names.includes(t.trim()));
+  };
 
   filterBtns.forEach(btn => {
     btn.addEventListener('click', () => {
       const filter = btn.getAttribute('data-filter');
       
       // Update active button
-      filterBtns.forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
+      filterBtns.forEach(b => {
+        b.classList.toggle('active', b === btn);
+        b.setAttribute('aria-pressed', String(b === btn));
+      });
+
+      // Hide the heading of a group that has no matching project
+      document.querySelectorAll<HTMLElement>('.project-group').forEach(group => {
+        group.hidden = ![...group.querySelectorAll('.project-card')].some(card => matches(card, filter!));
+      });
 
       // Filter cards
       projectCards.forEach(card => {
-        const techs = JSON.parse(card.getAttribute('data-tech') || '[]');
-        if (filter === 'all' || techs.some((t: string) => t.includes(filter!))) {
+        clearTimeout(filterTimers.get(card));
+        if (matches(card, filter!)) {
           (card as HTMLElement).style.display = 'flex';
-          setTimeout(() => (card as HTMLElement).style.opacity = '1', 10);
+          filterTimers.set(card, window.setTimeout(() => (card as HTMLElement).style.opacity = '1', 10));
         } else {
           (card as HTMLElement).style.opacity = '0';
-          setTimeout(() => (card as HTMLElement).style.display = 'none', 300);
+          filterTimers.set(card, window.setTimeout(() => (card as HTMLElement).style.display = 'none', 300));
         }
       });
     });
@@ -219,21 +276,22 @@ const { projects } = Astro.props;
 <style>
   .filter-wrapper {
     display: flex;
-    justify-content: center;
-    gap: 12px;
-    margin-bottom: 40px;
     flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 32px;
   }
 
   .filter-btn {
-    padding: 10px 24px;
-    border-radius: 30px;
-    background: var(--glass-bg);
-    border: 1px solid var(--glass-border);
-    color: var(--text-secondary);
+    min-height: 42px;
+    padding: 8px 22px;
+    border: 1px solid var(--border-color);
+    border-radius: 999px;
+    background: none;
+    font-size: 0.9rem;
     font-weight: 600;
+    color: var(--text-secondary);
     cursor: pointer;
-    transition: all 0.3s ease;
+    transition: color 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
   }
 
   .filter-btn:hover {
@@ -244,216 +302,135 @@ const { projects } = Astro.props;
   .filter-btn.active {
     background: var(--accent-primary);
     border-color: var(--accent-primary);
-    color: white;
+    color: var(--on-accent);
+  }
+
+  .project-group + .project-group {
+    margin-top: 48px;
+  }
+
+  .group-title {
+    margin-bottom: 18px;
+    font-size: 1.35rem;
   }
 
   .projects-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
-    gap: 30px;
-    transition: all 0.3s ease;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 440px), 1fr));
+    gap: 24px;
   }
 
   .project-card {
-    padding: 0;
-    overflow: visible;
     display: flex;
     flex-direction: column;
-    height: 100%;
-    transform-style: preserve-3d;
-    transition: transform 0.15s cubic-bezier(0.25, 0.46, 0.45, 0.94), border-color 0.3s ease, box-shadow 0.3s ease, opacity 0.3s ease;
-  }
-
-  .project-card::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    border-radius: inherit;
-    background: radial-gradient(
-      250px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
-      rgba(124, 58, 237, 0.12),
-      transparent 70%
-    );
-    opacity: 0;
-    transition: opacity 0.5s ease;
-    z-index: 0;
-    pointer-events: none;
-  }
-
-  .project-card:hover::before {
-    opacity: 1;
+    overflow: hidden;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius);
+    background: var(--bg-secondary);
+    transition: opacity 0.3s ease, transform 0.4s var(--ease-out), border-color 0.3s ease;
   }
 
   .project-card:hover {
-    border-color: rgba(124, 58, 237, 0.4);
-    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5), 0 0 30px rgba(124, 58, 237, 0.15);
-  }
-
-  .project-card:not(:hover) {
-    transition: transform 0.5s cubic-bezier(0.25, 1, 0.5, 1), border-color 0.3s ease, box-shadow 0.3s ease;
+    border-color: var(--border-strong);
   }
 
   .project-image {
     position: relative;
-    height: 240px;
+    aspect-ratio: 2 / 1;
     overflow: hidden;
+    border-bottom: 1px solid var(--border-color);
+    background: var(--bg-tertiary);
     cursor: zoom-in;
   }
 
-  /* Lightbox Styles */
-  .lightbox {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    z-index: 10000;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    opacity: 0;
-    visibility: hidden;
-    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-  }
-
-  .lightbox.active {
-    opacity: 1;
-    visibility: visible;
-  }
-
-  .lightbox-overlay {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background: rgba(10, 10, 12, 0.9);
-    backdrop-filter: blur(8px);
-  }
-
-  .lightbox-content {
-    position: relative;
-    z-index: 1;
-    max-width: 90%;
-    max-height: 85vh;
-    transform: scale(0.9);
-    transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
-    text-align: center;
-  }
-
-  .lightbox.active .lightbox-content {
-    transform: scale(1);
-  }
-
-  .lightbox-content img {
-    max-width: 100%;
-    max-height: 75vh;
-    border-radius: 12px;
-    box-shadow: 0 20px 40px rgba(0,0,0,0.5);
-    border: 1px solid var(--glass-border);
-  }
-
-  #lightbox-title {
-    margin-top: 20px;
-    color: white;
-    font-size: 1.5rem;
-    font-family: var(--font-heading);
-  }
-
-  .close-lightbox {
-    position: absolute;
-    top: -50px;
-    right: 0;
-    background: none;
-    border: none;
-    color: white;
-    cursor: pointer;
-    transition: transform 0.3s ease;
-  }
-
-  .close-lightbox:hover {
-    transform: rotate(90deg) scale(1.1);
-    color: var(--accent-primary);
-  }
-
-  .project-image {
-    position: relative;
-    height: 200px;
-    overflow: hidden;
-    background: var(--bg-tertiary);
-    transform: translateZ(15px);
-    transition: transform 0.3s ease;
+  .project-image:focus-visible {
+    outline-offset: -3px;
   }
 
   .project-image.project-image-placeholder {
     cursor: default;
   }
 
-  .placeholder-content {
+  .project-image img {
+    position: absolute;
+    inset: 0;
     width: 100%;
     height: 100%;
+  }
+
+  /* Blurred copy fills the space around screenshots of other aspect ratios */
+  .project-image .backdrop {
+    object-fit: cover;
+    transform: scale(1.2);
+    filter: blur(28px) brightness(0.5);
+  }
+
+  .project-image .shot {
+    object-fit: contain;
+    transition: transform 0.6s var(--ease-out);
+  }
+
+  .project-card:hover .shot {
+    transform: scale(1.04);
+  }
+
+  .placeholder-content {
     display: flex;
     align-items: center;
     justify-content: center;
+    width: 100%;
+    height: 100%;
     padding: 20px;
-    background: linear-gradient(135deg, rgba(124, 58, 237, 0.14), rgba(15, 15, 22, 0.9));
-    border-bottom: 1px solid var(--glass-border);
+    background:
+      repeating-linear-gradient(135deg, transparent 0 14px, var(--border-color) 14px 15px),
+      var(--bg-tertiary);
   }
 
   .placeholder-label {
     font-family: var(--font-heading);
-    font-size: 1.25rem;
+    font-size: 1.4rem;
     font-weight: 700;
-    color: var(--text-secondary);
-    letter-spacing: 0.04em;
     text-align: center;
+    color: var(--text-secondary);
   }
 
-  .project-image img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    transition: transform 0.5s ease;
-  }
-
-  .project-card:hover .project-image img {
-    transform: scale(1.1);
-  }
-
-  .project-overlay {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background: linear-gradient(to top, rgba(10, 10, 12, 0.95), rgba(10, 10, 12, 0.4));
+  .project-info {
     display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 15px;
-    opacity: 0;
-    transition: opacity 0.3s ease;
+    flex: 1;
+    flex-direction: column;
+    padding: clamp(20px, 2.6vw, 28px);
   }
 
-  .project-card:hover .project-overlay {
-    opacity: 1;
+  .project-info h4 {
+    margin-bottom: 10px;
+    font-size: 1.5rem;
+    letter-spacing: -0.02em;
+  }
+
+  .project-info p {
+    flex: 1;
+    margin-bottom: 20px;
+    font-size: 0.95rem;
+    white-space: pre-line;
+    color: var(--text-secondary);
   }
 
   .tech-tags {
     display: flex;
     flex-wrap: wrap;
     gap: 6px;
-    justify-content: center;
+    margin-bottom: 20px;
   }
 
   .tech-tag {
-    font-size: 0.65rem;
-    background: var(--accent-primary);
-    color: white;
-    padding: 3px 8px;
-    border-radius: 20px;
-    font-weight: 600;
-    transition: all 0.3s ease;
+    padding: 3px 10px;
+    border: 1px solid var(--border-color);
+    border-radius: 999px;
+    background: none;
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    line-height: 1.7;
+    color: var(--text-secondary);
   }
 
   .tech-hidden {
@@ -465,85 +442,123 @@ const { projects } = Astro.props;
   }
 
   .more-tag {
-    background: var(--bg-tertiary);
-    border: 1px solid var(--glass-border);
+    border-color: transparent;
+    background: var(--accent-soft);
+    color: var(--accent-primary);
     cursor: pointer;
-    transition: all 0.3s ease;
   }
 
   .more-tag:hover {
-    background: var(--accent-secondary);
     border-color: var(--accent-primary);
-  }
-
-  .project-info {
-    padding: 24px;
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-    transform: translateZ(25px);
-  }
-
-  .project-info h3 {
-    font-size: 1.4rem;
-    margin-bottom: 12px;
-    transform: translateZ(10px);
-  }
-
-  .project-info p {
-    font-size: 0.9rem;
-    color: var(--text-secondary);
-    margin-bottom: 20px;
-    flex: 1;
-    transform: translateZ(5px);
   }
 
   .project-links {
     display: flex;
-    gap: 15px;
-    transform: translateZ(20px);
+    gap: 10px;
+    padding-top: 18px;
+    border-top: 1px solid var(--border-color);
   }
 
   .link-icon {
-    width: 40px;
-    height: 40px;
     display: flex;
     align-items: center;
     justify-content: center;
+    width: 44px;
+    height: 44px;
+    border: 1px solid var(--border-color);
     border-radius: 50%;
-    background: var(--bg-tertiary);
     color: var(--text-primary);
-    transition: all 0.3s ease;
+    transition: transform 0.25s var(--ease-out), border-color 0.25s ease, background-color 0.25s ease;
   }
 
   .link-icon:hover {
-    background: var(--accent-primary);
-    color: white;
-    transform: rotate(45deg);
+    transform: translateY(-3px);
+    border-color: var(--accent-primary);
+    background: var(--accent-soft);
   }
 
-  .link-icon.branded[title*="Google Play"]:hover {
-    background: #ffffff;
-    transform: translateY(-5px) rotate(0);
-  }
-
-  .link-icon.branded[title*="Google Play"] svg {
-    filter: grayscale(1) brightness(1.5);
-    transition: all 0.3s ease;
-  }
-
-  .link-icon.branded[title*="Google Play"]:hover svg {
-    filter: grayscale(0) brightness(1);
-  }
-
-  .link-icon.branded[title*="Apple App"]:hover {
-    background: #000000; /* Apple Black */
-    transform: translateY(-5px) rotate(0);
-  }
-
-  @media (max-width: 640px) {
-    .projects-grid {
-      grid-template-columns: 1fr;
+  @media (max-width: 480px) {
+    .filter-btn {
+      padding: 8px 16px;
     }
+  }
+
+  .lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 10001;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 72px var(--gutter) 24px;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease, visibility 0.3s;
+  }
+
+  .lightbox.active {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  .lightbox-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(6, 8, 7, 0.93);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+  }
+
+  .lightbox-content {
+    position: relative;
+    z-index: 1;
+    max-width: 1100px;
+    text-align: center;
+    transform: scale(0.95);
+    transition: transform 0.4s var(--ease-out);
+  }
+
+  .lightbox.active .lightbox-content {
+    transform: scale(1);
+  }
+
+  .lightbox-content img {
+    max-width: 100%;
+    max-height: 72vh;
+    margin: 0 auto;
+    border: 1px solid var(--border-strong);
+    border-radius: 12px;
+  }
+
+  #lightbox-title {
+    margin-top: 16px;
+    font-size: 1.35rem;
+    color: #fff;
+  }
+
+  .close-lightbox {
+    position: absolute;
+    top: -56px;
+    right: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border: 1px solid var(--border-strong);
+    border-radius: 50%;
+    background: var(--bg-secondary);
+    color: #fff;
+    cursor: pointer;
+  }
+
+  .close-lightbox svg {
+    width: 22px;
+    height: 22px;
+  }
+
+  .close-lightbox:hover {
+    border-color: var(--accent-primary);
+    color: var(--accent-primary);
   }
 </style>

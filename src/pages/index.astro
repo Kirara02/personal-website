@@ -13,7 +13,7 @@ const { name, title, subtitles, about, skills, projects, contact, education } = 
 ---
 
 <Layout title={`${name} | ${title}`}>
-	<Hero name={name} title={title} subtitles={subtitles} brief={about.brief} />
+	<Hero name={name} title={title} subtitles={subtitles} brief={about.brief} location={contact.location} />
 	<About description={about.description} />
 	<Experience workHistory={about.workHistory} />
 	<Education education={education} />
