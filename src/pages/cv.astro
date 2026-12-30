@@ -2,8 +2,8 @@
 import data from '../data/data.json';
 const { name, title, about, education, skills, contact, projects } = data;
 
-// Filter specific projects for CV (IDs 1, 2, 5)
-const featuredProjects = projects.filter(p => [1, 2, 5].includes(p.id));
+// Filter specific projects for CV (IDs 2, 3, 7)
+const featuredProjects = projects.filter(p => [2, 3, 7].includes(p.id));
 
 // Helper to clean and split descriptions into bullet points
 const formatBullets = (text: string) => {
