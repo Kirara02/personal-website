@@ -9,8 +9,8 @@
     "Fullstack Developer"
   ],
   "about": {
-    "brief": "Experienced software developer with 3+ years experience, specializing in cross-platform mobile development and robust backend systems. Published 10+ applications across Google Play Store and Apple App Store. Expert in Flutter, Go, and native Android/iOS development.",
-    "description": "Highly skilled and results-oriented Software Developer with over 3 years of professional experience in designing, developing, and deploying high-performance mobile and backend applications. Expert in Flutter for cross-platform solutions and Go / .NET for robust, scalable backend architectures. I have a proven track record of successfully publishing 10+ applications to the Google Play Store and the Apple App Store, demonstrating a deep understanding of the full mobile app development lifecycle. My technical expertise extends to real-time communication protocols like WebSockets, cloud messaging with Firebase, and modern architectural patterns such as BloC and Riverpod. Beyond coding, I am an advocate for clean code principles, modular architecture, and efficient CI/CD workflows. I thrive in agile environments and am dedicated to building user-centric products that solve complex problems through innovative technology.",
+    "brief": "Software developer with 3+ years of experience building mobile apps that talk to real hardware, and the backends behind them. 10+ apps published on Google Play and the App Store.",
+    "description": "I build mobile apps and the services behind them, mostly with Flutter, Kotlin and Go.\n\nAt UniGuard Indonesia I work on apps used in security and safety operations: UHF RFID asset tracking, man-down detection for lone workers, push-to-talk over WebSocket, and live GPS tracking. That means handling vendor SDKs, Bluetooth devices and unreliable networks, not just screens.\n\nI have taken more than 10 apps from first commit to Google Play and the App Store, with backends in Go. Outside work I maintain Solaris Record, an open-source cross-platform tracker built with Flutter.",
     "workHistory": [
       {
         "company": "PT UniGuard Indonesia",
@@ -54,7 +54,6 @@
     { "name": "Java", "level": 85, "category": "android" },
     { "name": "Swift", "level": 70, "category": "ios" },
     { "name": "Go", "level": 95, "category": "backend" },
-    { "name": ".NET", "level": 85, "category": "backend" },
     { "name": "C#", "level": 80, "category": "desktop" },
     { "name": "Python", "level": 70, "category": "iot" },
     { "name": "Vue", "level": 85, "category": "web" },
